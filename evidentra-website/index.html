@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidentra</title>
+<meta name="description" content="Evidentra helps medical-device manufacturers test, from real maintenance records, whether each maintenance interval and check in their instructions for use is still justified.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%230B4F5C'/%3E%3Cpath d='M15 11H10V37H15M33 11H38V37H33' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M15.5 32.5C21 32.5 24.5 29 28.2 20.6' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='29.2' cy='18.5' r='3.6' fill='%23E4572E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Evidentra home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0B4F5C"/><path d="M15 11H10V37H15M33 11H38V37H33" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 32.5C21 32.5 24.5 29 28.2 20.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M17 18.5H31" stroke="#9FD8D2" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.2 2.4"/><circle cx="29.2" cy="18.5" r="3.6" fill="#E4572E" stroke="#0B4F5C" stroke-width="1.4"/></svg>evidentra</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#method">Method</a><a href="#safety">Safety</a><a href="#services">Services</a><a href="#partners">Partners</a><a href="#founder">Founder</a><a href="#company">Company</a>
+    </nav>
+    <a class="btn btn-main" href="#contact">Discuss a device family</a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1 id="h1">Field evidence for every maintenance interval in your device's instructions.</h1>
+      <div>
+        <p class="lede">Evidentra helps medical-device manufacturers find out, from maintenance records that already exist, whether each interval and check in their instructions for use is still justified. Then, if they change it, we confirm in the field that the change is safe.</p>
+        <div class="cta"><a class="btn btn-on" href="#contact">Discuss a scoping study</a><a class="btn btn-line" href="#approach">See how it works</a></div>
+      </div>
+    </div>
+
+    <div class="report" role="group" aria-label="Interactive hidden-fault model">
+      <div class="report-plot">
+        <div class="report-head"><b>Hidden-fault model · infusion pump family</b><span>Chance a visit finds a hidden fault, by months since the last visit</span></div>
+        <div class="fig" id="fault"><svg id="faultSvg" role="img" aria-label="Fault curve with uncertainty band, current interval, candidate interval and the manufacturer's risk limit"></svg></div>
+      </div>
+      <div class="report-side">
+        <div class="ctl">
+          <label for="cand">Candidate interval <output id="candOut">15 months</output></label>
+          <input type="range" id="cand" min="6" max="24" step="1" value="15">
+          <small>The current instruction says 12 months.</small>
+        </div>
+        <div class="ctl">
+          <label for="limit">Manufacturer's risk limit <output id="limOut">8.0%</output></label>
+          <input type="range" id="limit" min="3" max="12" step="0.5" value="8">
+          <small>Set from the manufacturer's own risk file.</small>
+        </div>
+        <div class="verdict" aria-live="polite"><div class="v" id="vWord">Extend</div><p id="vText"></p></div>
+        <div class="readout" id="readout"></div>
+      </div>
+    </div>
+    <p class="note">Illustrative model on synthetic data, to show the method. Real curves are built per device family and check, with the comparison plan locked before results are seen.</p>
+  </div>
+</section>
+
+<section class="status" aria-label="Where Evidentra is today">
+  <div class="wrap band" style="padding-block:0">
+    <div><b>Concept stage, stated plainly</b><span>Method designed. Not yet tested on real data.</span></div>
+    <div><b>Prototype in progress</b><span>On one historical dataset, with pass marks fixed before the data are opened.</span></div>
+    <div><b>Manufacturers</b><span>Inviting service and regulatory leaders to scoping conversations.</span></div>
+    <div><b>NHS trusts</b><span>Recruiting clinical engineering teams to the data network, with a free benchmark.</span></div>
+  </div>
+</section>
+
+<section class="band" id="problem" aria-labelledby="h-problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-problem">One design-stage decision, repeated on every unit, for the life of the device.</h2>
+      <p class="lede">Manufacturers must state how often a device is maintained and which checks are done at each visit. They usually decide this before much field data exists, and the interval is rarely tested again.</p>
+    </div>
+    <div class="split">
+      <div>
+        <ol class="chain">
+          <li><b>Set at design</b><span>The interval is chosen when the device is new and field data is thin.</span></li>
+          <li><b>Written into the IFU</b><span>UK and EU rules require instructions to state the nature and frequency of preventive maintenance.</span></li>
+          <li><b>Followed everywhere</b><span>MHRA guidance points hospitals to the manufacturer's instructions. A hospital that departs from them carries the risk itself.</span></li>
+          <li><b>Never re-tested</b><span>The authority to change it sits with the manufacturer. The records that could test it sit with hospitals and service teams.</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px">Who holds what today</h3>
+        <div class="tabs" role="tablist" id="partyTabs"></div>
+        <div class="panel" id="partyPanel" role="tabpanel"></div>
+      </div>
+    </div>
+    <div class="twoway">
+      <div class="way"><h3>An interval that is too short</h3><p>Engineering time, travel and parts are spent on scheduled visits that find nothing, across a fleet that may be serviced under fixed-fee contracts for 10 to 25 years.</p></div>
+      <div class="way too-long"><h3>An interval that is too long</h3><p>Hidden faults go unnoticed between visits, and some checks may never detect the faults that actually occur. Either way, patients and engineers carry the cost of an untested number.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="approach" aria-labelledby="h-approach">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-approach">A controlled route from records to a decision, one device family at a time.</h2>
+      <p class="lede">Phase A builds the answer from records that already exist. If the manufacturer changes its instruction, Phase B confirms it in the field. The manufacturer makes every decision.</p>
+    </div>
+    <div class="route" role="tablist" id="route"></div>
+    <div class="stop-panel" id="stopPanel" role="tabpanel"></div>
+
+    <div class="tl">
+      <h3>Example: infusion pump family, interval changed from 12 to 18 months</h3>
+      <div class="tlbar" aria-hidden="true">
+        <div style="width:26.3%;background:#fff;color:#0b4f5c">Phase A</div>
+        <div style="width:10.5%;background:rgba(255,255,255,.28)">Change</div>
+        <div style="width:63.2%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)">Phase B: confirmation and surveillance</div>
+      </div>
+      <div class="tlscale" aria-hidden="true"><span>Month 0</span><span>10</span><span>14</span><span>20</span><span>32</span><span>38</span></div>
+      <ul class="tllist">
+        <li><span class="m">0–2</span><span>Data agreements; records loaded and matched; comparison plan registered</span></li>
+        <li><span class="m">5</span><span>Retrospective report: hidden-fault curve, check yield, bias checks</span></li>
+        <li><span class="m">10</span><span>Decision dossier with reversal triggers and Phase B plan</span></li>
+        <li><span class="m">10–14</span><span>Manufacturer change control; IFU updated (planning assumption)</span></li>
+        <li><span class="m">14</span><span>Phase B starts; sentinel inspections scheduled</span></li>
+        <li><span class="m">20</span><span>First devices inspected at 18 months since their last visit</span></li>
+        <li><span class="m">32</span><span>Whole fleet has passed through the new interval; confirmation report</span></li>
+        <li><span class="m">38</span><span>Phase B minimum term ends (new interval plus 6 months)</span></li>
+      </ul>
+      <p class="note" style="color:#b9dad5;margin-top:16px">Illustrative. A change from 12 to 24 months needs a three-year Phase B.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="method" aria-labelledby="h-method">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-method">Two measurements no one makes on the manufacturer's side today.</h2>
+      <p class="lede">Aviation has changed maintenance intervals on field data for decades through reliability programmes. Evidentra brings that two-stage structure to the medical-device instruction, built from proven statistical methods rather than claimed as a breakthrough.</p>
+    </div>
+    <div class="lead2">
+      <div>
+        <h3>1. The hidden-fault model</h3>
+        <p style="margin-top:8px">A maintenance visit mainly finds faults that are present but not yet noticed by users. Counting reported breakdowns misses them. The model estimates, for each family and check, the chance that a visit finds a fault as the time since the previous visit grows.</p>
+        <p>Devices seen at different gaps (6, 12 or 15 months) give points on the same curve. The result has uncertainty bands, is compared with a limit the manufacturer sets, and is never stretched beyond the gaps actually seen in the data. <a href="#top">Try it above.</a></p>
+        <h3 style="margin-top:28px">2. The check-yield map</h3>
+        <p style="margin-top:8px">A visit bundles many checks. Each one is mapped to the failure modes it can detect in the manufacturer's risk file, then its yield is counted: faults found per 1,000 checks, by severity. Changes can then be made check by check, rather than to a whole visit.</p>
+        <p>Any failure mode that no check detects is flagged, which may mean tightening.</p>
+      </div>
+      <div class="panel">
+        <div class="tabs" role="tablist" id="famTabs"></div>
+        <div id="yield"></div>
+        <div class="legend"><span><i style="background:var(--signal)"></i>Serious faults</span><span><i style="background:var(--soft)"></i>Minor faults</span><span><span class="tag protected" style="font-size:12px">Protected</span> can only be kept or tightened</span></div>
+        <div class="gapflag" id="gapflag"></div>
+        <p class="note" style="margin:12px 0 0">Illustrative yields on synthetic data, to show how results are read.</p>
+      </div>
+    </div>
+
+    <div class="enable">
+      <div><h3>Fair comparison</h3><p>Each comparison is written as the trial one would ideally run, then reproduced in the records, with checks on outcomes maintenance cannot affect to expose hidden bias.</p></div>
+      <div><h3>Readings as numbers</h3><p>Test readings kept as values, not just pass or fail, so drift towards limits can be tracked. Free-text job sheets are coded to a fixed fault list; unsure cases go to an engineer.</p></div>
+      <div><h3>Structured safety case</h3><p>Every claim in the dossier links to a locked result and to a hazard in the risk file, in a standard structured-argument format a reviewer can follow.</p></div>
+      <div><h3>Sentinel inspections</h3><p>After a change, a random sample of devices is inspected before their next visit, and fault rates are checked continuously against pre-set statistical limits.</p></div>
+    </div>
+
+    <div class="outcomes" aria-label="Four possible recommendations">
+      <div><b>Extend</b><p>Lengthen the interval, for example 12 to 18 months, where the evidence supports it.</p></div>
+      <div><b>Keep</b><p>Confirm the current interval is right. A complete and useful answer.</p></div>
+      <div><b style="color:var(--signal)">Tighten</b><p>Shorten the interval or add a check where faults are being missed.</p></div>
+      <div><b>Change a check</b><p>Drop, space out or convert a low-yield check, keeping those that guard against serious harm.</p></div>
+    </div>
+    <p class="note" style="margin-top:10px">Every recommendation carries pre-agreed reversal triggers. Phase A costs the same whatever the answer.</p>
+
+    <div class="trl">
+      <div>
+        <h3>Technology readiness, honestly</h3>
+        <p style="margin-top:8px;color:var(--muted)">On the standard 1 to 9 scale, every component is at TRL 2 today: written down, not yet tested on real data. The shaded cells show the three-year plan.</p>
+      </div>
+      <div id="trl"></div>
+    </div>
+
+    <div class="ai">
+      <h3>Not an AI company</h3>
+      <p>Statistics make every recommendation. Software learning is used in two limited places: coding free-text job sheets, where each code carries a measured confidence and unsure cases go to an engineer, and suggesting usage groups as ideas to test. Remove it and the core methods still work. No model chooses an interval or reaches a safety conclusion.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="safety" style="background:var(--mist)" aria-labelledby="h-safety">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-safety">Safety controls are part of the method, not added afterwards.</h2>
+      <p class="lede">Hospitals never run a device outside its current instructions. Field checks start only after the manufacturer has formally changed them.</p>
+    </div>
+    <div class="grid4">
+      <div class="card"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l13 5v10c0 8-6 14-13 17C13 33 7 27 7 19V9z" fill="none" stroke="var(--signal)" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 20l4 4 8-9" fill="none" stroke="var(--signal)" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Protected checks</h3><p>Checks that guard against death or serious harm, such as a leak test on an anaesthesia machine, can only be kept or tightened.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="18" width="22" height="16" rx="3" fill="none" stroke="var(--pink)" stroke-width="2.4"/><path d="M14 18v-5a6 6 0 0112 0v5" fill="none" stroke="var(--pink)" stroke-width="2.4"/></svg><h3>Locked analysis</h3><p>Comparisons are set out before results are seen. Every claim in a dossier traces back to a locked result, its data and its code version.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M30 14a11 11 0 10 1 10" fill="none" stroke="var(--pink)" stroke-width="2.4" stroke-linecap="round"/><path d="M31 6v8h-8" fill="none" stroke="var(--pink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Reversible by design</h3><p>Every decision carries reversal triggers agreed before the change, and a named stop authority at the manufacturer.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="13" r="6" fill="none" stroke="var(--pink)" stroke-width="2.4"/><path d="M8 34c1-7 6-11 12-11s11 4 12 11" fill="none" stroke="var(--pink)" stroke-width="2.4" stroke-linecap="round"/></svg><h3>People decide</h3><p>An independent safety reviewer, contracted from outside the company, signs off every recommendation and can stop it.</p></div>
+    </div>
+
+    <div class="neutral">
+      <div>
+        <h3 style="font-size:26px">Why the evidence stays trustworthy</h3>
+        <p style="margin-top:10px;color:var(--muted)">Phase B, our recurring work, only follows a change. So we earn more over time when the answer is "change". We say this openly and control it five ways.</p>
+      </div>
+      <ol class="olist">
+        <li><span>The analysis plan is written and signed before any outcome data are opened.</span></li>
+        <li><span>An independent safety reviewer signs off every recommendation and can stop it.</span></li>
+        <li><span>"Keep" and "tighten" are reported with the same weight as "extend" in every dossier and case study.</span></li>
+        <li><span>Methods are published and reviewed by a university partner.</span></li>
+        <li><span>We sell no maintenance, and our plan assumes only half of programmes lead to a change.</span></li>
+      </ol>
+    </div>
+    <div class="not"><b>What Evidentra is not:</b><span>Maintenance software</span><span>A maintenance service</span><span>Failure prediction for single devices</span><span>Regulatory approval</span></div>
+  </div>
+</section>
+
+<section class="band" id="services" aria-labelledby="h-services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-services">Fixed-fee evidence, priced per device family.</h2>
+      <p class="lede">Every relationship starts with a paid scoping study, a smaller first decision that gives both sides real data. Fees are fixed before any analysis and are the same whatever the result.</p>
+    </div>
+    <div class="offers">
+      <div class="offer"><span class="len">8–10 weeks</span><h3>Scoping Study</h3><div class="price">£30,000</div><ul><li>Data check and record matching</li><li>Sample analysis</li><li>Value statement on your fleet</li><li>Fixed quote for Phase A</li></ul><div class="when">If the data or value are not good enough, the study says so and work stops.</div></div>
+      <div class="offer main"><span class="len">10 months</span><h3>Phase A: Evidence and Decision</h3><div class="price">£150,000 <small>typical</small></div><ul><li>Hidden-fault curves</li><li>Check-by-check results</li><li>Decision dossier for change control</li><li>Reversal triggers and Phase B plan</li></ul><div class="when">Focused £110,000 to complex £220,000, set at scoping.</div></div>
+      <div class="offer"><span class="len">Minimum 2 years</span><h3>Phase B: Confirmation and Surveillance</h3><div class="price">£60–95k <small>a year</small></div><ul><li>Sentinel field inspections</li><li>Continuous safety limits</li><li>Quarterly reports</li><li>Reversal support</li></ul><div class="when">Only after the manufacturer changes its instruction.</div></div>
+      <div class="offer"><span class="len">Annual</span><h3>Evidence Refresh</h3><div class="price">£40,000 <small>a year</small></div><ul><li>Yearly re-analysis</li><li>Updated evidence for post-market surveillance</li></ul><div class="when">After a Phase B term ends.</div></div>
+      <div class="offer"><span class="len">Ongoing</span><h3>Trust Benchmark</h3><div class="price">Free</div><ul><li>Private comparison of PPM results with peer trusts</li><li>By device family and check</li></ul><div class="when">For NHS trusts that contribute maintenance data.</div></div>
+    </div>
+    <p class="note" style="margin-top:10px">Planning prices, excluding VAT, to be reviewed after the first scoping studies.</p>
+
+    <div class="principles">
+      <div><h3>Price the evidence, not the answer</h3><p>Extend, keep, tighten and change a check are all valid outcomes at the same fee.</p></div>
+      <div><h3>Sold only where it pays back</h3><p>We offer a programme only if your expected five-year saving is at least three times what you pay us.</p></div>
+      <div><h3>Scope, never discount</h3><p>A lower budget gets a narrower scope, such as one check group, not a cut-price analysis.</p></div>
+    </div>
+
+    <div class="calc" id="value">
+      <div class="calc-in">
+        <div><h3 style="font-size:24px">Is a device family worth testing?</h3><p style="color:var(--muted);margin:6px 0 0">The same three-times value test we run in every first call, on your own fleet figures.</p></div>
+        <div class="presets" aria-label="Example cases"><button type="button" data-p="40000,75,12,18,50">Global fleet</button><button type="button" data-p="40000,45,12,18,50">Labour only</button><button type="button" data-p="8000,75,12,18,50">UK fleet only</button></div>
+        <div class="row2">
+          <div class="field"><label for="units">Units you service worldwide</label><input id="units" type="number" inputmode="numeric" min="0" step="1000" value="40000"></div>
+          <div class="field"><label for="cost">Saving per device-visit (£)</label><input id="cost" type="number" inputmode="decimal" min="0" step="5" value="75"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="cur">Current interval</label><select id="cur"><option value="6">6 months</option><option value="12" selected>12 months</option><option value="18">18 months</option></select></div>
+          <div class="field"><label for="nw">Interval to test</label><select id="nw"><option value="9">9 months</option><option value="12">12 months</option><option value="15">15 months</option><option value="18" selected>18 months</option><option value="24">24 months</option></select></div>
+        </div>
+        <div class="field"><label for="adopt">Chance you adopt a change <output id="adoptOut" class="mono" style="color:var(--pink)">50%</output></label><input id="adopt" type="range" min="10" max="90" step="5" value="50"></div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <span style="color:#c4e2de;font-size:15px">Expected value ÷ what you pay Evidentra</span>
+        <div class="big mono" id="ratio">5.5×</div>
+        <div class="meter"><i id="mFill"></i><b id="mLine"></b><span id="mLab">3× test</span></div>
+        <div class="verd" id="cVerd"></div>
+        <div class="kv">
+          <span>Visits avoided per unit over five years</span><b id="kVisits"></b>
+          <span>Expected five-year value</span><b id="kValue"></b>
+          <span>Programme spend (scoping, Phase A, 2 years Phase B and Refresh)</span><b>£410,000</b>
+        </div>
+        <p class="note">Planning model. Devices move to a new interval only at their next visit, and value counts only if you adopt the change. If the evidence says tighten, that answer costs the same and protects patients.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="partners" style="background:var(--mist)" aria-labelledby="h-partners">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-partners">Built for the people who own the instruction, with the people who hold the records.</h2>
+      <p class="lede">The paying customer is the manufacturer's global service and regulatory leadership. The UK is where the evidence is built: one health system, many NHS trusts, years of maintenance records.</p>
+    </div>
+    <div class="who">
+      <div class="card"><div class="pay">Customer</div><h3>Device manufacturers</h3><p>Global service and regulatory teams get a defensible recommendation and, after a change, field confirmation for post-market surveillance.</p></div>
+      <div class="card"><div class="pay">Data partner · free</div><h3>NHS trust clinical engineering</h3><p>Teams contribute maintenance exports and receive a private benchmark against peer trusts, by device family and check.</p></div>
+      <div class="card"><div class="pay">Field partner · paid per inspection</div><h3>Selected trusts and field teams</h3><p>Carry out sentinel inspections in Phase B, under written, published per-inspection rates.</p></div>
+      <div class="card"><div class="pay">Gatekeeper</div><h3>Notified and approved bodies</h3><p>Receive a clear, structured dossier written for the manufacturer's change notification route.</p></div>
+    </div>
+
+    <div class="fam panel">
+      <h3 style="margin-bottom:14px">Starting device families</h3>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Family</th><th>Type of change</th><th>Why it fits</th><th>Always protected</th></tr></thead>
+        <tbody>
+          <tr><td>Infusion pumps (volumetric, syringe)</td><td>Interval and check</td><td>Very large fleets; repeatable checks; NHS pump framework running to 2030</td><td>Occlusion and accuracy checks</td></tr>
+          <tr><td>Patient monitors</td><td>Interval and check</td><td>Large fleets; numeric test readings suit drift tracking</td><td>Alarm checks</td></tr>
+          <tr><td>Anaesthesia machines</td><td>Single check only</td><td>Founder's direct maintenance experience</td><td>Leak and gas-delivery tests</td></tr>
+          <tr><td>Ventilators</td><td>Single check only</td><td>Founder's direct maintenance experience</td><td>Life-supporting: whole-visit extension excluded</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="nhs" id="nhs">
+      <div>
+        <h3 style="font-size:26px">For NHS clinical engineering teams</h3>
+        <p style="margin-top:10px;color:var(--muted)">Your records already hold the answer to questions your engineers ask on every visit. Share them under a standard agreement and see how your PPM results compare with peer trusts.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Maintenance records only. No patient data.</span></li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Engineer names removed; free-text notes cleaned before data leave the trust.</span></li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>UK hosting; benchmark figures aggregated so no trust is identifiable.</span></li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>We never advise a hospital to depart from a manufacturer's instructions.</span></li>
+        </ul>
+      </div>
+      <ol class="steps">
+        <li><b>Offer</b><span>A free private benchmark comparing your maintenance results with peer trusts.</span></li>
+        <li><b>Agreement</b><span>A standard data-sharing agreement covering maintenance records only, with permission to keep de-identified records for reuse.</span></li>
+        <li><b>Export</b><span>Export from your asset system in the open PPM Outcome Data Standard. We do the cleaning.</span></li>
+        <li><b>Return</b><span>Your first benchmark report within eight weeks, then quarterly.</span></li>
+        <li><b>Field partner</b><span>Optional. Selected trusts are paid per sentinel inspection in Phase B, under transparent written terms.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="founder" aria-labelledby="h-founder">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-founder">Founded by an engineer who has written the job sheets we analyse.</h2>
+      <p class="lede">On every planned preventive maintenance visit, Suren followed the manufacturer's schedule and recorded what he found. Evidentra's question comes from that work: which scheduled checks actually find faults, and is the interval right?</p>
+    </div>
+    <div class="founder">
+      <aside class="idcard">
+        <div class="idtop"><img class="mono-av" src="assets/founder.png" alt="Suren Ghale" width="72" height="72"><div><b>Suren Ghale</b><span>Founder and CEO · Dartford, Kent</span></div></div>
+        <div class="idbody">
+          <h4>Qualifications</h4>
+          <ul>
+            <li>MSc Healthcare Leadership, BPP University, London (2024)</li>
+            <li>BEng Biomedical Engineering, Purbanchal University, Nepal</li>
+            <li>Registered Biomedical Engineer, Nepal Engineering Council</li>
+          </ul>
+          <h4>Devices maintained by hand</h4>
+          <div class="dev"><span>Puritan Bennett PB980 and PB840 ventilators</span><span>Penlon SP2 anaesthesia systems</span><span>Patient and central monitoring</span><span>Infusion and syringe pumps</span><span>Valleylab electrosurgical units</span><span>ECG machines</span></div>
+        </div>
+      </aside>
+      <div>
+        <ul class="roles">
+          <li><span class="d">2022–2023</span><div><b>Field Service Engineer / Biomedical Engineer, Biomed International, Kathmandu</b><p>Preventive and corrective maintenance, electrical safety and functional checks, calibration support, installation and post-service checks at Patan Hospital, Kanti Children's Hospital, Shahid Gangalal National Heart Centre, Civil Service Hospital and Nepal Army Hospital. Installed and commissioned a 28-bed central monitoring system.</p></div></li>
+          <li><span class="d">Service leadership</span><div><b>Sales and Service Manager, Mediequips Nepal</b><p>Service and repair coordination, customer relationships, annual maintenance contracts and tender follow-up.</p></div></li>
+          <li><span class="d">2024</span><div><b>MSc Healthcare Leadership, BPP University, London</b><p>Dissertation: a systematic review of how leadership handles out-of-date hospital equipment.</p></div></li>
+        </ul>
+        <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>What Evidentra needs</th><th>What Suren brings</th><th>Where it is used</th></tr></thead>
+          <tbody>
+            <tr><td>Knowledge of PPM checks</td><td>Hands-on PPM, safety and functional testing on ventilators, monitors, anaesthesia systems and pumps</td><td>Check-yield map, which he leads</td></tr>
+            <tr><td>Service records and test data</td><td>Wrote service reports, tracked serial numbers and recorded test results</td><td>Data standard and job-sheet coding rules</td></tr>
+            <tr><td>Credibility with engineers</td><td>Field engineer who has worked with clinical departments and service organisations</td><td>Manufacturer service teams; NHS partners</td></tr>
+            <tr><td>Field inspection practice</td><td>Post-service and return-to-service checks</td><td>Phase B sentinel inspection protocol</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="team">
+          <div class="card"><h3>Co-founder, regulatory affairs and biostatistics</h3><div class="r">Appointment to be announced</div><p>Leads the statistical methods, the regulatory route and the quality system, and signs off every dossier. Suren does not claim to cover these skills himself.</p></div>
+          <div class="card"><h3>Independent review around the team</h3><div class="r">Being put in place</div><p>A UK university statistics or reliability group to review the methods; advisers in device regulation, NHS clinical engineering and manufacturer service; independent safety reviewers contracted per programme.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="company" style="background:var(--mist)" aria-labelledby="h-company">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-company">A UK company building the evidence base device maintenance has never had.</h2>
+      <p class="lede">Evidentra is based in the UK, builds its evidence from UK hospital data, and serves manufacturers worldwide. The intellectual property is held by the UK company.</p>
+    </div>
+    <div class="vm">
+      <div class="v1"><h3>Vision</h3><p>Every maintenance interval and check in a medical device's instructions is based on field evidence that it finds faults.</p></div>
+      <div class="v2"><h3>Mission</h3><p>Give device manufacturers a neutral, repeatable way to decide whether each interval and check should be extended, kept or tightened, and to confirm that decision safely after the change.</p></div>
+    </div>
+    <h3 style="margin-top:48px">Platform roadmap</h3>
+    <div class="road" style="margin-top:24px">
+      <div><span class="m">Months 1–6</span><b>Scope release</b><p>Data intake, first data standard, job-sheet coding, comparison templates</p></div>
+      <div><span class="m">7–12</span><b>Phase A engine</b><p>Hidden-fault model, check-yield map, first trust benchmark</p></div>
+      <div><span class="m">13–18</span><b>Decision and dossier</b><p>Safety case, reversal-trigger library, sentinel design, manufacturer portal</p></div>
+      <div><span class="m">19–24</span><b>Surveillance live</b><p>Phase B engines and sentinel workflow</p></div>
+      <div><span class="m">25–30</span><b>Productise</b><p>Reusable connectors, automatic dossier assembly, usage groups</p></div>
+      <div><span class="m">31–36</span><b>Network and global</b><p>Learning across families, impact ledger, EU and US dossier formats</p></div>
+    </div>
+    <p class="note" style="margin-top:14px">Months count from the start of trading. Every release is reproducible: each analysis runs in a versioned container with data and code fingerprints stored beside the result.</p>
+    <h3 style="margin-top:44px">Longer-term directions</h3>
+    <div class="later" style="margin-top:16px">
+      <div><b>More device families</b><p>Other high-volume families, such as defibrillators and dialysis machines, scored on the same test.</p></div>
+      <div><b>Multi-family agreements</b><p>One agreement covering several families for a manufacturer.</p></div>
+      <div><b>Methods licence</b><p>Manufacturers' quality teams licensing the method and data standard.</p></div>
+      <div><b>EU and US formats</b><p>The same evidence mapped to EU and US review formats.</p></div>
+      <div><b>Open data standard</b><p>The PPM Outcome Data Standard and a methods paper, published for hospitals and vendors.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" aria-labelledby="h-faq">
+  <div class="wrap faq">
+    <div><h2 id="h-faq">Questions manufacturers ask first.</h2><p class="lede" style="margin-top:14px">If yours is not here, <a href="#contact">ask us directly</a>.</p></div>
+    <div>
+      <details open><summary>Will our notified body accept a change built on existing records?</summary><p>Records alone may not be enough, and we do not pretend otherwise. Phase A ends in a conditional recommendation with reversal triggers, and Phase B confirms any change in the field. The dossier is written for your change-notification route, and independent regulatory opinions inform its format.</p></details>
+      <details><summary>Fewer visits means less service revenue for us.</summary><p>Then the family is probably not a fit. Families where the manufacturer earns money per visit are screened out at the first value call. Evidentra is for fixed-fee and full-service fleets, where every scheduled visit is a cost you carry.</p></details>
+      <details><summary>Our data is too messy.</summary><p>That is exactly what the scoping study measures, for a fixed £30,000, before any larger commitment. It reports how many records can be matched to model, serial number and check, and whether enough devices were seen at the gaps needed to test a change fairly.</p></details>
+      <details><summary>A "tighten" result would cost us money.</summary><p>A check that misses faults is already a safety and post-market surveillance issue. Finding it through planned evidence, with time to act, is better than finding it through incidents. Programmes often relax some checks and tighten others in the same family.</p></details>
+      <details><summary>We could do this in-house.</summary><p>For one family, in-house work needs data agreements, a statistics team and a safety process. Evidentra adds NHS maintenance records from many sites under one standard, and a neutral position. Phase A can also serve as an independent check on an in-house view.</p></details>
+      <details><summary>Will you advise hospitals to change their maintenance schedules?</summary><p>No. Evidentra works only for the manufacturer, on the manufacturer's instruction. It never approves or certifies a change, and never advises a hospital to depart from the instructions for use.</p></details>
+      <details><summary>You are a new company.</summary><p>Stage gates let you stop after scoping or after the retrospective report. Independent safety reviewers and a university partner check the methods, and every result can be reproduced from raw data for your supplier audit.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="contact" aria-labelledby="h-contact">
+  <div class="wrap contact">
+    <div>
+      <h2 id="h-contact">Start with one device family.</h2>
+      <p class="lede" style="margin-top:14px">Tell us which family you have in mind. A first conversation takes 30 minutes and runs the value test on your own fleet figures.</p>
+      <div class="reach">
+        <div><span>Manufacturers</span><b>Global service, engineering and regulatory leaders</b></div>
+        <div><span>NHS trusts</span><b>Clinical engineering heads interested in the free benchmark</b></div>
+        <div><span>Reviewers</span><b>Regulatory, statistical and academic collaborators</b></div>
+        <div><span>Based in</span><b>Kent, United Kingdom</b></div>
+      </div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div><label id="whoL">I am contacting you as</label>
+        <div class="who-pick" role="radiogroup" aria-labelledby="whoL">
+          <label><input type="radio" name="who" value="Device manufacturer" checked>Device manufacturer</label>
+          <label><input type="radio" name="who" value="NHS trust">NHS trust</label>
+          <label><input type="radio" name="who" value="Regulatory or academic">Regulatory or academic</label>
+          <label><input type="radio" name="who" value="Other">Other</label>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="fn">Name</label><input id="fn" name="fn" autocomplete="name" required><div class="err">Please add your name.</div></div>
+        <div class="f"><label for="fo">Organisation</label><input id="fo" name="fo" autocomplete="organization" required><div class="err">Please add your organisation.</div></div>
+      </div>
+      <div class="f"><label for="fe">Work email</label><input id="fe" name="fe" type="email" autocomplete="email" required><div class="err">Please enter a valid email address.</div></div>
+      <div class="f"><label for="ff">Device family</label><select id="ff" name="ff"><option>Infusion pumps</option><option>Patient monitors</option><option>Anaesthesia machines</option><option>Ventilators</option><option>Other or not sure yet</option></select></div>
+      <div class="f"><label for="fm">What would you like to discuss?</label><textarea id="fm" name="fm" required></textarea><div class="err">Please add a short message.</div></div>
+      <button class="btn btn-main" type="submit" style="justify-self:start">Prepare enquiry</button>
+      <div class="done" id="done" aria-live="polite">
+        <b>Your enquiry is ready to send.</b>
+        <p style="margin:6px 0 10px;color:var(--muted)">Copy your message below to send it to the Evidentra team.</p>
+        <div class="cta"><button class="btn btn-main" type="button" id="copy">Copy message</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#fff"/><path d="M15 11H10V37H15M33 11H38V37H33" fill="none" stroke="#0B4F5C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 32.5C21 32.5 24.5 29 28.2 20.6" fill="none" stroke="#0B4F5C" stroke-width="3.2" stroke-linecap="round"/><circle cx="29.2" cy="18.5" r="3.6" fill="#E4572E" stroke="#fff" stroke-width="1.4"/></svg>evidentra</a>
+      <p style="max-width:40ch">Field evidence that helps medical-device manufacturers decide, safely, how often their devices need maintenance.</p>
+    </div>
+    <div><h4>Approach</h4><a href="#approach">Two-phase route</a><a href="#method">Method</a><a href="#safety">Safety and neutrality</a><a href="#services">Services and pricing</a></div>
+    <div><h4>Work with us</h4><a href="#value">Value test</a><a href="#partners">Manufacturers</a><a href="#nhs">NHS trusts</a><a href="#contact">Contact</a></div>
+    <div><h4>Company</h4><a href="#founder">Founder</a><a href="#company">Vision and roadmap</a><a href="#faq">Questions</a></div>
+    <div class="legal"><span>© 2026 Evidentra · Kent, United Kingdom</span><span>Evidentra supplies evidence. The manufacturer makes and owns every decision. We do not approve or certify changes to instructions for use.</span></div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
